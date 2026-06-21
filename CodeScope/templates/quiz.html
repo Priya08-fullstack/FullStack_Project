@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson Detail</title>
+<style>
+
+.quiz-container {
+    width: 80%;
+    margin: 40px auto;
+    background:#232322;
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.quiz-container h1 {
+    text-align: center;
+    color: #ff7a00;
+    margin-bottom: 40px;
+    margin-top: 50px;
+}
+
+.question-box {
+    background: #1e293b71;
+    padding: 20px;
+    color: whitesmoke;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border:1px solid bisque;
+}
+
+.question {
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.option {
+    display: inline-flex;
+    align-items: center;
+    gap:10px;
+    background: #334155;
+    padding: 12px 20px;
+    margin:8px;  
+    border-radius: 10px;
+    cursor: pointer;
+    color: whitesmoke;
+    font-size: 18px;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #ff7a00;
+}
+
+.option:has(input[type="radio"]:checked) {
+    border-color: #ff7a00;
+    background: #1e293b;
+}
+
+.option:hover {
+    background: #ff7a00;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background: #ff7a00;
+    color: white;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* --- POPUP MODAL STYLES --- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-box {
+    background: #232322;
+    border: 2px solid #ff7a00;
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    color: #94a3b8;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.close-modal:hover {
+    color: #ff7a00;
+}
+
+.modal-title {
+    color: #ff7a00;
+    font-size: 28px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+#result {
+    font-size: 24px;
+    font-weight: bold;
+    color: #22c55e;
+    margin-bottom: 25px;
+}
+
+.modal-btn {
+    background: #334155;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.modal-btn:hover {
+    background: #ff7a00;
+}
+
+</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<nav class="top-nav">
+<img src="{{ url_for('static', filename='logo.png') }}" class="nav-logo">
+<ul>
+      <li><a href="/dashboard">Dashboard</a></li>
+      <li><a href="/analyze">Analyze Code</a></li>
+      <li><a href="/learn">Learn Algorithms</a></li>
+      <li><a href="/reports">Reports</a></li>
+   </ul>
+
+   
+</div>
+</nav>
+
+<div class="quiz-container">
+<h1>Algorithm Quiz</h1>
+<form id="quizForm"></form>
+<button class="submit-btn" onclick="checkQuiz()">
+    Submit Quiz
+</button>
+</div>
+
+<div id="resultModal" class="modal-overlay">
+    <div class="modal-box">
+        <button class="close-modal" onclick="closeModal()">&times;</button>
+        <div class="modal-title">Quiz Results</div>
+        <div id="result"></div>
+        <a href="/reports"<button class="modal-btn" onclick="closeModal()">Next</button>
+    </div>
+</div>
+
+<script>
+const quizQuestions = [
+    { question:"Which sorting algorithm repeatedly swaps adjacent elements?", options:["Merge Sort","Bubble Sort","Quick Sort","DFS"] },
+    { question:"Which algorithm uses divide and conquer?", options:["Bubble Sort","Merge Sort","DFS","Linear Search"] },
+    { question:"Which search works only on sorted arrays?", options:["Linear Search","Binary Search","Bubble Sort","DFS"] },
+    { question:"Which traversal uses queue?", options:["DFS","BFS","Quick Sort","Merge Sort"] },
+    { question:"Which algorithm inserts elements into correct position?", options:["Insertion Sort","Bubble Sort","DFS","BFS"] },
+    { question:"Which sorting algorithm selects minimum element every pass?", options:["Selection Sort","Quick Sort","DFS","BFS"] },
+    { question:"Which sorting algorithm uses pivot?", options:["Quick Sort","Merge Sort","Bubble Sort","Selection Sort"] },
+    { question:"What is Binary Search complexity?", options:["O(n)","O(log n)","O(n²)","O(1)"] },
+    { question:"Which traversal uses recursion?", options:["DFS","BFS","Bubble Sort","Binary Search"] },
+    { question:"Which data structure is used in BFS?", options:["Queue","Stack","Tree","Array"] },
+    { question:"Which data structure is used in DFS?", options:["Queue","Stack","Heap","Array"] },
+    { question:"Which algorithm is easiest to understand?", options:["Bubble Sort","DFS","BFS","Binary Search"] },
+    { question:"Which algorithm divides array into halves?", options:["Merge Sort","Selection Sort","Bubble Sort","DFS"] },
+    { question:"What is Bubble Sort worst case complexity?", options:["O(n²)","O(log n)","O(n)","O(1)"] },
+    { question:"Which sorting algorithm is fastest on average?", options:["Quick Sort","Bubble Sort","Selection Sort","DFS"] },
+    { question:"Which search checks elements one by one?", options:["Linear Search","Binary Search","DFS","BFS"] },
+    { question:"Which traversal is useful for shortest path?", options:["BFS","DFS","Bubble Sort","Quick Sort"] },
+    { question:"Which traversal explores deeply before backtracking?", options:["DFS","BFS","Merge Sort","Quick Sort"] },
+    { question:"Which sorting algorithm repeatedly selects minimum value?", options:["Selection Sort","Merge Sort","DFS","BFS"] },
+    { question:"Which sorting algorithm is best for nearly sorted arrays?", options:["Insertion Sort","Bubble Sort","DFS","BFS"] },
+    { question:"Which sorting algorithm is stable?", options:["Bubble Sort","Quick Sort","DFS","BFS"] },
+    { question:"Which sorting algorithm uses divide and conquer?", options:["Merge Sort","Selection Sort","Bubble Sort","DFS"] },
+    { question:"Which search algorithm is fastest?", options:["Binary Search","Linear Search","DFS","BFS"] },
+    { question:"Which traversal visits nodes level by level?", options:["BFS","DFS","Quick Sort","Merge Sort"] },
+    { question:"Which sorting algorithm partitions array?", options:["Quick Sort","Bubble Sort","DFS","Selection Sort"] },
+    { question:"What is Linear Search best case complexity?", options:["O(n)","O(1)","O(log n)","O(n²)"] },
+    { question:"Which traversal can use recursion?", options:["DFS","BFS","Bubble Sort","Selection Sort"] },
+    { structure:"Which structure is used in BFS?", options:["Queue","Stack","Heap","Graph"] },
+    { question:"Which sorting algorithm divides array recursively?", options:["Merge Sort","Bubble Sort","DFS","BFS"] },
+    { question:"Which sorting algorithm finds minimum and swaps?", options:["Selection Sort","Quick Sort","DFS","BFS"] }
+];
+
+const answers = {
+    q1:"Bubble Sort", q2:"Merge Sort", q3:"Binary Search", q4:"BFS", q5:"Insertion Sort",
+    q6:"Selection Sort", q7:"Quick Sort", q8:"O(log n)", q9:"DFS", q10:"Queue",
+    q11:"Stack", q12:"Bubble Sort", q13:"Merge Sort", q14:"O(n²)", q15:"Quick Sort",
+    q16:"Linear Search", q17:"BFS", q18:"DFS", q19:"Selection Sort", q20:"Insertion Sort",
+    q21:"Bubble Sort", q22:"Merge Sort", q23:"Binary Search", q24:"BFS", q25:"Quick Sort",
+    q26:"O(1)", q27:"DFS", q28:"Queue", q29:"Merge Sort", q30:"Selection Sort"
+};
+
+const quizForm = document.getElementById("quizForm");
+
+quizQuestions.forEach((q, index) => {
+    let currentQuestionText = q.question || q.structure;
+    let questionHTML = `
+    <div class="question-box">
+        <div class="question">
+            ${index + 1}. ${currentQuestionText}
+        </div>
+    `;
+
+    q.options.forEach(option => {
+        questionHTML += `
+        <label class="option" onclick="toggleSelection(event, this)">
+            <input type="radio" name="q${index + 1}" value="${option}">
+            ${option}
+        </label>
+        `;
+    });
+
+    questionHTML += `</div>`;
+    quizForm.innerHTML += questionHTML;
+});
+
+let previousSelectionState = {};
+
+function toggleSelection(event, labelElement) {
+    if (event.target.tagName === 'INPUT') return;
+    
+    event.preventDefault();
+    const radioBtn = labelElement.querySelector('input[type="radio"]');
+    const inputName = radioBtn.name;
+
+    if (radioBtn.checked) {
+        radioBtn.checked = false;
+        previousSelectionState[inputName] = null;
+    } else {
+        radioBtn.checked = true;
+        previousSelectionState[inputName] = radioBtn;
+    }
+}
+
+function checkQuiz(){
+    let score = 0;
+    let unanswered = [];
+
+    for(let i = 1; i <= 30; i++) {
+        let selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if(!selected) {
+            unanswered.push(i);
+        }
+    }
+
+    if(unanswered.length > 0) {
+        alert("Please complete all questions before submitting.\nMissing questions: " + unanswered.join(", "));
+        return; // Stops calculation and modal opening
+    }
+
+    for(let key in answers){
+        let selected = document.querySelector(`input[name="${key}"]:checked`);
+        if(selected && selected.value === answers[key]){
+            score++;
+        }
+    }
+    
+    document.getElementById("result").innerHTML = "You scored " + score + " out of 30";
+    document.getElementById("resultModal").style.display = "flex";
+    submitQuizAndSave(score);
+    
+}
+
+function closeModal() {
+    document.getElementById("resultModal").style.display = "none";
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("resultModal");
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+function submitQuizAndSave(finalScore) {
+    // 1. Send the score data to the Flask backend database receiver
+    fetch('/save_quiz', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            score: finalScore,         // The calculated score variable (e.g., 25)
+            total_questions: 30,       // Total question limit matching your dashboard card max
+            duration_seconds: 102      // Example tracked completion time
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log("Database updated:", data.message);
+        // 2. Open up your results modal screen or redirect
+        
+    })
+    .catch(err => console.error("Error logging quiz progress:", err));
+}
+
+ 
+
+</script>
+</body>
+</html>

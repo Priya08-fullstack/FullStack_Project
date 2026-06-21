@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithm Lessons</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="top-nav">
+<img src="{{ url_for('static', filename='logo.png') }}" class="nav-logo">
+
+<ul>
+<li><a href="/dashboard">Dashboard</a></li>
+      <li><a href="/analyze">Analyze Code</a></li>
+      <li><a href="/learn">Learn Algorithms</a></li>
+      <li><a href="/reports">Reports</a></li>
+</ul>
+
+
+
+</nav>
+
+
+<div class="lesson-page">
+
+<h1>Algorithm Lessons</h1>
+<p>Select a topic to start learning.</p>
+
+
+
+<h2>Sorting Algorithms</h2>
+
+<div class="lesson-cards">
+
+<div class="lesson-card">
+
+<h3>Bubble Sort</h3>
+<p>Simple Adjacent swapping sort</p>
+
+<a href="/lesson/bubble-sort"><button>Open Lesson</button></a>
+</div>
+
+<div class="lesson-card">
+
+<h3>Merge Sort</h3>
+<p>Divide and Conquer sorting</p>
+
+<a href="/lesson/merge-sort"><button>Open Lesson</button></a>
+</div>
+
+<div class="lesson-card">
+
+<h3>Quick Sort</h3>
+<p>Fast partition-based sorting</p>
+
+<a href="/lesson/quick-sort"><button>Open Lesson</button></a>
+</div>
+
+<div class="lesson-card">
+
+<h3>Selection Sort</h3>
+<p>Find minimum and place it</p>
+
+<a href="/lesson/selection-sort"><button>Open Lesson</button></a>
+</div>
+
+<div class="lesson-card">
+
+<h3>Insertion Sort</h3>
+<p>Insert elements into order</p>
+
+<a href="/lesson/insertion-sort"><button>Open Lesson</button></a>
+</div>
+
+</div>
+
+
+<h2>Searching Algorithms</h2>
+
+<div class="lesson-cards">
+
+<div class="lesson-card">
+
+<h3>Linear Search</h3>
+<p>Checks elements one by one</p>
+
+<a href="/lesson/linear-search"><button>Open Lesson</button></a>
+</div>
+
+<div class="lesson-card">
+
+<h3>Binary Search</h3>
+<p>Fast search in sorted arrays</p>
+
+<a href="/lesson/binary-search"><button>Open Lesson</button></a>
+</div>
+
+</div>
+
+
+<h2>Graph Algorithms</h2>
+
+<div class="lesson-cards">
+
+<div class="lesson-card">
+
+<h3>DFS</h3>
+<p>Depth-first Graph traversal</p>
+
+<a href="/lesson/dfs"><button>Open Lesson</button></a>
+</div>
+
+<div class="lesson-card">
+
+<h3>BFS</h3>
+<p>Breadth-first Graph traversal</p>
+
+<a href="/lesson/bfs"><button>Open Lesson</button></a>
+</div>
+
+
+<script src="{{url_for('static',filename='script.js')}}"></script>
+</body>
+</html>

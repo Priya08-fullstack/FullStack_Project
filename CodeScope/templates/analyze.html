@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .upload-box{
+    margin-top:20px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+#fileInput{
+    display:none;
+}
+
+.file-btn{
+    background:#f97316;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.file-btn:hover{
+    background:#ea580c;
+}
+
+.upload-btn{
+    background:#f97316;
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#file-name{
+    color:white;
+    font-size:15px;
+} 
+
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <img src="{{ url_for('static',filename='logo.png')}}" alt="CodeScope Logo" class="nav-logo">
+    <ul>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/analyze">Analyze Code</a></li>
+        <li><a href="/learn">Learn Algorithms</a></li>
+        <li><a href="/reports">Reports</a></li>
+    </ul>
+    </nav>
+
+
+<div class="analyze-page">
+
+    <div class="editor-panel">
+        <h2>Analyze Any Python Code</h2>
+        <textarea id="codeInput" placeholder="Paste Python code here..."></textarea>
+        <div class="actions">
+            <button onclick="analyzeCode()">Analyze</button>
+            <div class="upload-box">
+                <label for="fileInput" class="file-btn">
+                    <i class="fa-solid fa-file-arrow-up"></i>Choose Python File</label>
+            <input type="file" id="fileInput" accept=".py">
+            <span id="file-name">No file selected</span>
+            <button onclick="uploadFile()">Upload .py</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="result" class="result-panel">
+        <h2>Analysis Results</h2>
+        
+        <div id="error-message" style="color:red; font-weight:bold; margin-bottom: 10px;"></div>
+
+        <div class="result-card">
+            <p><b>Time Complexity:</b> <span id="time">-</span></p>
+            <p><b>Loops Detected:</b> <span id="loops">-</span></p>
+            <p><b>Functions Detected:</b> <span id="functions">-</span></p>
+            <p><b>Recursion Detected:</b> <span id="recursion">-</span></p>
+            <p><b>Optimization Suggestion:</b> <span id="suggestions">-</span></p>
+            
+            <p><b>Lines:</b> <span id="lines">-</span></p>
+            <p><b>Classes:</b> <span id="classes">-</span></p>
+            <p><b>Conditions:</b> <span id="conditions">-</span></p>
+            <p><b>Imports:</b> <span id="imports">-</span></p>
+            <p><b>Program Output</b></p>
+            <pre id="output" style="background: #1e1e1e; color:#fff; padding:10px; border-radius:8px; white-space:pre-wrap;width:fit-content;"></pre>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function analyzeCode() {
+    console.log("Analyse button clicked");
+    let code = document.getElementById("codeInput").value;
+    let errorContainer = document.getElementById("error-message");
+    if(errorContainer){
+        errorContainer.innerText="";
+    }
+    // Clear out any stale errors from a previous run
+    errorContainer.innerText = "";
+
+    fetch("/analyze_code", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ code: code })
+    })
+    .then(response => response.json())
+    .then(data => {
+    console.log(data);
+
+    if (data.error) {
+        errorContainer.innerText = data.error;
+        return;
+    }
+document.getElementById("result").style.display = "block";
+    document.getElementById("time").innerText = data.complexity;
+    document.getElementById("loops").innerText = data.loops;
+    document.getElementById("functions").innerText = data.functions;
+    document.getElementById("recursion").innerText = data.recursion;
+    document.getElementById("lines").innerText = data.lines;
+    document.getElementById("classes").innerText = data.classes;
+    document.getElementById("conditions").innerText = data.conditions;
+    document.getElementById("imports").innerText = data.imports;
+    document.getElementById("output").innerText = data.output;
+
+    if (Array.isArray(data.suggestion)) {
+        document.getElementById("suggestions").innerHTML =
+            data.suggestion.join("<br>");
+    } else {
+        document.getElementById("suggestions").innerText = data.suggestion;
+    }
+
+    console.log("UI Updated Successfully");
+})
+.catch(error => {
+    console.error(error);
+}); 
+}
+
+function uploadFile() {
+
+    let file = document.getElementById("fileInput").files[0];
+
+    if (!file) {
+        alert("Please select a Python file.");
+        return;
+    }
+
+    let formData = new FormData();
+    formData.append("file", file);
+
+    fetch("/upload_py", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        if (data.error) {
+            document.getElementById("error-message").innerText = data.error;
+            return;
+        }
+        document.getElementById("result").style.display = "block";
+        document.getElementById("time").innerText = data.complexity;
+        document.getElementById("loops").innerText = data.loops;
+        document.getElementById("functions").innerText = data.functions;
+        document.getElementById("recursion").innerText = data.recursion;
+        document.getElementById("suggestions").innerText = data.suggestion;
+
+        document.getElementById("lines").innerText = data.lines;
+        document.getElementById("classes").innerText = data.classes;
+        document.getElementById("conditions").innerText = data.conditions;
+        document.getElementById("imports").innerText = data.imports;
+        document.getElementById("output").innerText = data.output;
+
+
+    })
+    .catch(error => {
+        console.error(error);
+    });
+} 
+document.getElementById("fileInput").addEventListener("change", function () {
+
+    let fileName = this.files[0]
+        ? this.files[0].name
+        : "No file selected";
+
+    document.getElementById("file-name").innerText = fileName;
+
+}); 
+
+
+</script>
+
+</body>
+
+</html>

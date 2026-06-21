@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    {% if msg %}
+    <div id="message-box">{{msg}}</div>
+    {% endif %}
+    <div id="splash">
+       <h1 id="typing"></h1>
+    </div>
+    
+    <main>
+
+
+ 
+    <!-- Intro Section -->
+
+<section id="intro" style="display: none;">
+
+
+<div class="slides">
+
+    <!-- Slide 1 -->
+    <div class="slide active">
+        <div class="content">
+            <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Code analysis">
+            
+            <div class="text">
+                <h1>What is CodeScope?</h1>
+                <p>
+                    CodeScope analyzes your Python code and explains 
+                    time and space complexity in a simple way.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+        <div class="content">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Benefits">
+            
+            <div class="text">
+                <h1>Why Use CodeScope?</h1>
+                <p>
+                    Improve your coding skills, debug faster, and 
+                    understand algorithms deeply.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+        <div class="content">
+            <img src="https://cdn-icons-png.flaticon.com/512/1055/1055646.png" alt="Features">
+            
+            <div class="text">
+                <h1>Features</h1>
+                <p>
+                    Loop detection, complexity analysis, visualization, 
+                    and performance tracking.
+                </p>
+
+                <!-- CTA Button -->
+                
+        </div>
+    </div>
+
+</div>
+
+
+</section>
+    
+
+    <div class="container hidden" id="container">
+        
+        <!-- Sign Up Container -->
+        <div class="form-container sign-up-container">
+            <form method="POST" action="/signup">
+                <h2>Create Account</h2>
+                <div class="social-login">
+                    <a href="#" class="social-btn"><i class="fab fa-google"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <span style="font-size: 12px; color: var(--text-secondary); margin-bottom: 15px;">or use your email for registration</span>
+                
+                <div class="input-group">
+                    <input type="text" name="name" placeholder="Name" required />
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email" required />
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password" required />
+                    <i class="fas fa-lock"></i>
+                </div>
+                
+                <button class="btn" style="margin-top: 10px; color:#552501">Sign Up</button>
+                <div class="mobile-toggle" onclick="toggleMobile()">Already have an account? Sign In</div>
+            </form>
+        </div>
+
+        <!-- Sign In Container -->
+        <div class="form-container sign-in-container">
+            <form method="POST" action="/signin">
+                
+                <h2>Sign in</h2>
+                <div class="social-login">
+                    <a href="#" class="social-btn"><i class="fab fa-google"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <span style="font-size: 12px; color: var(--text-secondary); margin-bottom: 15px;">or use your account</span>
+                
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email" required />
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password" required />
+                    <i class="fas fa-lock"></i>
+                </div>
+                
+                <a href="#" class="footer-link">Forgot your password?</a>
+                <button class="btn" style="margin-top: 20px; color: #552501;">Sign In</button>
+                <div class="mobile-toggle" onclick="toggleMobile()">Don't have an account? Sign Up</div>
+            </form>
+        </div>
+
+        <!-- Overlay Container -->
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <h1>Welcome Back!</h1>
+                    <button class="btn ghost" id="signIn">Sign In</button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <h1>Hello, Friend!</h1>
+                    <button class="btn ghost" id="signUp">Sign Up</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    </main>    
+        
+
+
+<script src="{{url_for('static',filename='script.js')}}"></script>
+</body>
+</html>

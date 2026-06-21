@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+</head>
+<body>
+    <nav class="top-nav">
+    <img src="{{ url_for('static',filename='logo.png')}}" alt="CodeScope Logo" class="nav-logo">
+   
+   <ul>
+      <li><a href="/dashboard">Dashboard</a></li>
+      <li><a href="/analyze">Analyze Code</a></li>
+      <li><a href="/learn">Learn Algorithms</a></li>
+      <li><a href="/reports">Reports</a></li>
+   </ul>
+
+
+   
+</div>
+</nav>
+
+<!-- Main Content -->
+<div class="learn-page">
+
+<h1>Learn Algorithms</h1>
+<p>Master algorithms through lessons, visualization and quizzes.</p>
+
+
+<div class="lesson-cards">
+
+<div class="lesson-card">
+<h3>📘 Lessons</h3>
+<p>Learn sorting, searching and recursion algorithms.</p>
+<a href="/lessons"><button onclick="completeLearning()">Start Learning</button></a>
+</div>
+
+
+<div class="lesson-card">
+<h3>📈 Graph Visualizer</h3>
+<p>View complexity graphs like O(n), O(log n), O(n²).</p>
+<a href="/graph"><button>View Graphs</button></a>
+</div>
+
+
+<div class="lesson-card">
+<h3>🧠 Quiz</h3>
+<p>Test your algorithm knowledge and track scores.</p>
+<a href ="/quiz">
+<button id="quizBtn">Take Quiz</button>
+</a>
+</div>
+
+
+</div>
+
+</div>
+<script>
+   function completeLearning(){
+      document.getElementById("quizBtn").disabled = flase;
+      alert("Learning Completed! Quiz Unlocked")
+   }
+   </script>
+
+</body>
+<script src="{{url_for('static',filename='script.js')}}"></script>
+</html>

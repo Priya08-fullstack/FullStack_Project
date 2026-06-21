@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson Detail</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body data-topic="{{topic}}">
+
+<nav class="top-nav">
+<img src="{{ url_for('static', filename='logo.png') }}" class="nav-logo">
+
+<ul>
+      <li><a href="/dashboard">Dashboard</a></li>
+      <li><a href="/analyze">Analyze Code</a></li>
+      <li><a href="/learn">Learn Algorithms</a></li>
+      <li><a href="/reports">Reports</a></li>
+   </ul>
+
+
+   
+</div>
+</nav>
+
+<div class="details-page">
+
+{% if topic == 'bubble-sort' %}
+<a href="/lessons" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+
+<h1>Bubble Sort</h1>
+
+<h3>Definition</h3>
+<p>
+Bubble Sort is a simple comparison-based sorting algorithm that repeatedly compares two adjacent elements in a list and swaps them if they are in the wrong order. This process continues through multiple passes until the entire list is sorted. During each pass, the largest unsorted element moves to its correct position, similar to how air bubbles rise to the surface, which is why it is called Bubble Sort.
+</p>
+
+<h3>Working Example</h3>
+<div class="Example-box">
+<p><b>Input Array:</b> [5, 3, 8, 2]</p>
+
+<p><b>Pass 1:</b></p>
+<p>
+Compare 5 and 3 → Swap  
+</p>
+
+<p>
+Compare 5 and 8 → No Swap  
+</p>
+
+<p>
+Compare 8 and 2 → Swap  
+</p>
+
+<p>
+Array after Pass 1:
+[3, 5, 2, 8]
+</p>
+
+
+<p><b>Pass 2:</b></p>
+
+<p>
+Compare 3 and 5 → No Swap  
+</p>
+
+<p>
+Compare 5 and 2 → Swap  
+</p>
+
+<p>
+Array after Pass 2:
+[3, 2, 5, 8]
+</p>
+
+
+<p><b>Pass 3:</b></p>
+
+<p>
+Compare 3 and 2 → Swap  
+</p>
+
+<p>
+Array after Pass 3:
+[2, 3, 5, 8]
+</p>
+
+<p><b>Final Sorted Array:</b> [2,3,5,8]</p>
+</div> <br>
+
+<h3>Python Code</h3>
+<pre>
+def bubble_sort(arr):
+    n=len(arr)
+    for i in range(n):
+        for j in range(n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+</pre><br>
+
+<h3>Complexity</h3>
+<p>Time: O(n²)</p>
+<p>Space: O(1)</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Simple and easy to implement</li>
+<li>Requires very little memory(0(1)Space).</li>
+<li>Stable Sorting algoriyhm.</li>
+<li>Suitable for small or nearly sorted datasets</li>
+</ul><br>
+
+<h3>Disadvantages</h3>
+<ul>
+<li>Slow for large data</li>
+</ul><br>
+
+<h3>Applications</h3>
+<p>Educational purposes and small datasets.</p>
+
+
+{% elif topic == 'merge-sort' %}
+<a href="/lessons" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+<h1>Merge Sort</h1>
+
+<h3>Definition</h3>
+
+<p>
+Merge Sort is an efficient divide-and-conquer sorting algorithm that divides an array into smaller subarrays, recursively sorts them, and then merges them to produce a sorted array.
+</p>
+
+
+<h3>Working Example</h3>
+
+<div class="Example-box">
+
+<p><b>Input Array:</b> [8,4,2,6]</p>
+
+<p><b>Divide:</b></p>
+
+<p>
+[8,4,2,6]
+
+→ [8,4] [2,6]
+
+→ [8] [4] [2] [6]
+</p>
+
+
+<p><b>Merge:</b></p>
+
+<p>
+[8] [4] → [4,8]
+</p>
+
+<p>
+[2] [6] → [2,6]
+</p>
+
+<p>
+[4,8] + [2,6]
+
+→ [2,4,6,8]
+</p>
+
+<p><b>Final Sorted Array:</b> [2,4,6,8]</p>
+
+</div>
+
+
+<h3>Python Code</h3>
+
+<pre>
+def merge_sort(arr):
+
+    if len(arr) > 1:
+
+        mid = len(arr)//2
+
+        left = arr[:mid]
+
+        right = arr[mid:]
+
+        merge_sort(left)
+
+        merge_sort(right)
+</pre>
+
+
+<h3>Complexity Analysis</h3>
+
+<p>Best Case: O(n log n)</p>
+
+<p>Average Case: O(n log n)</p>
+
+<p>Worst Case: O(n log n)</p>
+
+<p>Space Complexity: O(n)</p>
+
+
+<h3>Advantages</h3>
+
+<ul>
+<li>Efficient for large datasets.</li>
+
+<li>Stable sorting algorithm.</li>
+
+<li>Consistent O(n log n) performance.</li>
+</ul><br>
+
+
+<h3>Disadvantages</h3>
+
+<ul>
+<li>Requires extra memory.</li>
+
+<li>More complex than Bubble Sort.</li>
+</ul><br>
+
+
+<h3>Applications</h3>
+
+<ul>
+<li>Large-scale data sorting</li>
+
+<li>External sorting</li>
+
+<li>Linked list sorting</li>
+</ul> 
+
+{% elif topic == 'quick-sort' %}
+<a href="/lessons" class="back-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<h1>Quick Sort</h1>
+
+<h3>Definition</h3>
+<p>
+Quick Sort is a divide-and-conquer sorting algorithm that selects a pivot element
+and partitions the array into smaller and larger elements around the pivot.
+</p>
+
+<h3>Working Example</h3>
+
+<div class="Example-box">
+
+<p><b>Input Array:</b> [7,2,1,6,8,5,3,4]</p>
+
+<p><b>Choose Pivot:</b> 4</p>
+
+<p>
+Smaller → [2,1,3]
+</p>
+
+<p>
+Larger → [7,6,8,5]
+</p>
+
+<p>
+After sorting:
+</p>
+
+<p>
+[1,2,3] + [4] + [5,6,7,8]
+</p>
+
+<p><b>Final Sorted Array:</b> [1,2,3,4,5,6,7,8]</p>
+
+</div>
+
+<h3>Python Code</h3>
+
+<pre>
+def quick_sort(arr):
+
+    if len(arr) <= 1:
+        return arr
+
+    pivot = arr[len(arr)//2]
+
+    left = [x for x in arr if x < pivot]
+
+    middle = [x for x in arr if x == pivot]
+
+    right = [x for x in arr if x > pivot]
+
+    return quick_sort(left) + middle + quick_sort(right)
+</pre>
+
+<h3>Complexity Analysis</h3>
+
+<p>Best Case: O(n log n)</p>
+
+<p>Average Case: O(n log n)</p>
+
+<p>Worst Case: O(n²)</p>
+
+<p>Space Complexity: O(log n)</p><br>
+
+<h3>Advantages</h3>
+
+<ul>
+<li>Very fast for large datasets</li>
+<li>Efficient in practice</li>
+<li>Uses divide and conquer</li>
+</ul><br>
+
+<h3>Disadvantages</h3>
+
+<ul>
+<li>Worst case is O(n²)</li>
+<li>Not stable</li>
+</ul><br>
+
+<h3>Applications</h3>
+
+<ul>
+<li>Large database sorting</li>
+<li>Internal sorting systems</li>
+<li>Programming language libraries</li>
+</ul> <br>
+
+
+{% elif topic == 'selection-sort' %}
+<a href="/lessons" class="back-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<h1>Selection Sort</h1>
+
+<h3>Definition</h3>
+<p>
+Selection Sort repeatedly selects the minimum element from the unsorted part
+and places it at the beginning.
+</p>
+
+<h3>Working Example</h3>
+
+<div class="Example-box">
+
+<p><b>Input Array:</b> [5,3,8,2]</p>
+
+<p>
+Pass 1 → Minimum = 2 → [2,3,8,5]
+</p>
+
+<p>
+Pass 2 → Minimum = 3 → [2,3,8,5]
+</p>
+
+<p>
+Pass 3 → Minimum = 5 → [2,3,5,8]
+</p>
+
+<p><b>Final Sorted Array:</b> [2,3,5,8]</p>
+
+</div>
+
+<h3>Python Code</h3>
+
+<pre>
+def selection_sort(arr):
+
+    n = len(arr)
+
+    for i in range(n):
+
+        min_index = i
+
+        for j in range(i+1, n):
+
+            if arr[j] < arr[min_index]:
+
+                min_index = j
+
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+</pre>
+
+<h3>Complexity Analysis</h3>
+
+<p>Time Complexity: O(n²)</p>
+
+<p>Space Complexity: O(1)</p><br>
+
+<h3>Advantages</h3>
+
+<ul>
+<li>Simple to understand</li>
+<li>Requires less memory</li>
+</ul><br>
+
+<h3>Disadvantages</h3>
+
+<ul>
+<li>Slow for large datasets</li>
+<li>Not efficient</li>
+</ul><br>
+
+<h3>Applications</h3>
+
+<ul>
+<li>Educational purposes</li>
+<li>Small datasets</li>
+</ul><br> 
+
+{% elif topic == 'insertion-sort' %}
+<a href="/lessons" class="back-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<h1>Insertion Sort</h1>
+
+<h3>Definition</h3>
+
+<p>
+Insertion Sort builds the sorted array one element at a time
+by inserting elements into their correct position.
+</p>
+
+<h3>Working Example</h3>
+
+<div class="Example-box">
+
+<p><b>Input Array:</b> [5,3,8,2]</p>
+
+<p>
+Insert 3 → [3,5,8,2]
+</p>
+
+<p>
+Insert 8 → [3,5,8,2]
+</p>
+
+<p>
+Insert 2 → [2,3,5,8]
+</p>
+
+<p><b>Final Sorted Array:</b> [2,3,5,8]</p>
+
+</div>
+
+<h3>Python Code</h3>
+
+<pre>
+def insertion_sort(arr):
+
+    for i in range(1, len(arr)):
+
+        key = arr[i]
+
+        j = i - 1
+
+        while j >= 0 and arr[j] > key:
+
+            arr[j+1] = arr[j]
+
+            j -= 1
+
+        arr[j+1] = key
+</pre>
+
+<h3>Complexity Analysis</h3>
+
+<p>Best Case: O(n)</p>
+
+<p>Worst Case: O(n²)</p>
+
+<p>Space Complexity: O(1)</p><br>
+
+<h3>Advantages</h3>
+
+<ul>
+<li>Efficient for small datasets</li>
+<li>Simple implementation</li>
+<li>Stable sorting algorithm</li>
+</ul><br>
+
+<h3>Disadvantages</h3>
+
+<ul>
+<li>Slow for large datasets</li>
+</ul><br>
+
+<h3>Applications</h3>
+
+<ul>
+<li>Small data sorting</li>
+<li>Nearly sorted arrays</li>
+</ul><br>
+
+
+{% elif topic == 'linear-search' %}
+<a href="/lessons" class="back-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<h1>Linear Search</h1>
+
+<h3>Definition</h3>
+
+<p>
+Linear Search checks each element one by one until the target element is found.
+</p>
+
+<h3>Working Example</h3>
+
+<div class="Example-box">
+
+<p><b>Array:</b> [4,7,2,9,1]</p>
+
+<p><b>Target:</b> 9</p>
+
+<p>
+Check 4 → Not Found
+</p>
+
+<p>
+Check 7 → Not Found
+</p>
+
+<p>
+Check 2 → Not Found
+</p>
+
+<p>
+Check 9 → Found
+</p>
+
+<p><b>Position:</b> Index 3</p>
+
+</div>
+
+<h3>Python Code</h3>
+
+<pre>
+def linear_search(arr, target):
+
+    for i in range(len(arr)):
+
+        if arr[i] == target:
+
+            return i
+
+    return -1
+</pre>
+
+<h3>Complexity Analysis</h3>
+
+<p>Best Case: O(1)</p>
+
+<p>Worst Case: O(n)</p>
+
+<p>Space Complexity: O(1)</p><br>
+
+<h3>Advantages</h3>
+
+<ul>
+<li>Simple implementation</li>
+<li>Works on unsorted arrays</li>
+</ul><br>
+
+<h3>Disadvantages</h3>
+
+<ul>
+<li>Slow for large datasets</li>
+</ul><br>
+
+<h3>Applications</h3>
+
+<ul>
+<li>Small datasets</li>
+<li>Unsorted collections</li>
+</ul> 
+
+{% elif topic == 'binary-search' %}
+<a href="/lessons" class="back-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<h1>Binary Search</h1>
+
+<h3>Definition</h3>
+
+<p>
+Binary Search finds an element in a sorted array by repeatedly dividing the search range into half.
+</p>
+
+<h3>Working Example</h3>
+
+<div class="Example-box">
+
+<p><b>Sorted Array:</b> [1,3,5,7,9]</p>
+
+<p><b>Target:</b> 7</p>
+
+<p>
+Middle = 5 → Search Right
+</p>
+
+<p>
+Middle = 7 → Found
+</p>
+
+<p><b>Position:</b> Index 3</p>
+
+</div>
+
+<h3>Python Code</h3>
+
+<pre>
+def binary_search(arr, target):
+
+    low = 0
+    high = len(arr) - 1
+
+    while low <= high:
+
+        mid = (low + high) // 2
+
+        if arr[mid] == target:
+            return mid
+
+        elif arr[mid] < target:
+            low = mid + 1
+
+        else:
+            high = mid - 1
+
+    return -1
+</pre>
+
+<h3>Complexity Analysis</h3>
+
+<p>Best Case: O(1)</p>
+
+<p>Worst Case: O(log n)</p>
+
+<p>Space Complexity: O(1)</p><br>
+
+<h3>Advantages</h3>
+
+<ul>
+<li>Very fast searching</li>
+<li>Efficient for large datasets</li>
+</ul><br>
+
+<h3>Disadvantages</h3>
+
+<ul>
+<li>Array must be sorted</li>
+</ul><br>
+
+<h3>Applications</h3>
+
+<ul>
+<li>Database searching</li>
+<li>Search engines</li>
+<li>Large sorted datasets</li>
+</ul> 
+
+{% elif topic == 'dfs' %}
+<a href="/lessons" class="back-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<h1>Depth First Search (DFS)</h1>
+
+<h3>Definition</h3>
+
+<p>
+DFS is a graph traversal algorithm that explores as far as possible along one branch before backtracking.
+</p>
+
+<h3>Working Example</h3>
+
+<div class="Example-box">
+
+<p><b>Graph:</b> A → B → D, A → C</p>
+
+<p>
+Start from A
+</p>
+
+<p>
+Visit B
+</p>
+
+<p>
+Visit D
+</p>
+
+<p>
+Backtrack to A
+</p>
+
+<p>
+Visit C
+</p>
+
+<p><b>Traversal:</b> A → B → D → C</p>
+
+</div>
+
+<h3>Python Code</h3>
+
+<pre>
+graph = {
+
+    'A': ['B', 'C'],
+
+    'B': ['D'],
+
+    'C': [],
+
+    'D': []
+}
+
+visited = set()
+
+def dfs(node):
+
+    if node not in visited:
+
+        print(node)
+
+        visited.add(node)
+
+        for neighbour in graph[node]:
+
+            dfs(neighbour)
+
+dfs('A')
+</pre>
+
+<h3>Complexity Analysis</h3>
+
+<p>Time Complexity: O(V + E)</p>
+
+<p>Space Complexity: O(V)</p><br>
+
+<h3>Advantages</h3>
+
+<ul>
+<li>Uses less memory</li>
+<li>Good for path finding</li>
+</ul><br>
+
+<h3>Disadvantages</h3>
+
+<ul>
+<li>Can go deep into unnecessary paths</li>
+</ul>
+
+<h3>Applications</h3>
+
+<ul>
+<li>Maze solving</li>
+<li>Path finding</li>
+<li>Cycle detection</li>
+</ul> 
+
+
+{% elif topic == 'bfs' %}
+<a href="/lessons" class="back-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<h1>Breadth First Search (BFS)</h1>
+
+<h3>Definition</h3>
+
+<p>
+BFS is a graph traversal algorithm that visits all neighboring nodes level by level.
+</p>
+
+<h3>Working Example</h3>
+
+<div class="Example-box">
+
+<p><b>Graph:</b> A → B,C ; B → D ; C → E</p>
+
+<p>
+Start from A
+</p>
+
+<p>
+Visit B and C
+</p>
+
+<p>
+Visit D and E
+</p>
+
+<p><b>Traversal:</b> A → B → C → D → E</p>
+
+</div>
+
+<h3>Python Code</h3>
+
+<pre>
+from collections import deque
+
+graph = {
+
+    'A': ['B', 'C'],
+
+    'B': ['D'],
+
+    'C': ['E'],
+
+    'D': [],
+
+    'E': []
+}
+
+visited = set()
+
+queue = deque(['A'])
+
+while queue:
+
+    node = queue.popleft()
+
+    if node not in visited:
+
+        print(node)
+
+        visited.add(node)
+
+        for neighbour in graph[node]:
+
+            queue.append(neighbour)
+</pre>
+
+<h3>Complexity Analysis</h3>
+
+<p>Time Complexity: O(V + E)</p>
+
+<p>Space Complexity: O(V)</p><br>
+
+<h3>Advantages</h3>
+
+<ul>
+<li>Finds shortest path</li>
+<li>Level-by-level traversal</li>
+</ul><br>
+
+<h3>Disadvantages</h3>
+
+<ul>
+<li>Uses more memory</li>
+</ul><br>
+
+<h3>Applications</h3>
+
+<ul>
+<li>Shortest path finding</li>
+<li>Social networks</li>
+<li>Web crawling</li>
+</ul> 
+
+{% endif %}
+
+</div>
+<script>
+    
+let topic = document.body.dataset.topic;
+
+let timeLeft = 120;
+
+let timer = document.getElementById("timer");
+
+let countdown = setInterval(function () {
+
+    let minutes = Math.floor(timeLeft / 60);
+
+    let seconds = timeLeft % 60;
+
+    if (seconds < 10) {
+
+        seconds = "0" + seconds;
+
+    }
+
+    timer.innerHTML = minutes + ":" + seconds;
+
+    timeLeft--;
+
+    if (timeLeft < 0) {
+
+        clearInterval(countdown);
+
+        // SORTING ALGORITHMS
+
+        if (topic == "bubble-sort") {
+
+            localStorage.setItem("bubbleCompleted", "true");
+
+        }
+
+        else if (topic == "merge-sort") {
+
+            localStorage.setItem("mergeCompleted", "true");
+
+        }
+
+        else if (topic == "quick-sort") {
+
+            localStorage.setItem("quickCompleted", "true");
+
+        }
+
+        else if (topic == "selection-sort") {
+
+            localStorage.setItem("selectionCompleted", "true");
+
+        }
+
+        else if (topic == "insertion-sort") {
+
+            localStorage.setItem("insertionCompleted", "true");
+
+        }
+
+        // SEARCHING ALGORITHMS
+
+        else if (topic == "linear-search") {
+
+            localStorage.setItem("linearCompleted", "true");
+
+        }
+
+        else if (topic == "binary-search") {
+
+            localStorage.setItem("binaryCompleted", "true");
+
+        }
+
+        // GRAPH ALGORITHMS
+
+        else if (topic == "dfs") {
+
+            localStorage.setItem("dfsCompleted", "true");
+
+        }
+
+        else if (topic == "bfs") {
+
+            localStorage.setItem("bfsCompleted", "true");
+
+        }
+
+        timer.innerHTML = "Completed ✅";
+
+        alert("Lesson Completed!");
+
+    }
+
+}, 1000); 
+
+</script> 
+
+<script src="{{url_for('static',filename='script.js')}}"></script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Reports</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+   
+    <style>
+        /* CSS to manage visibility states dynamically */
+        .certificate-section-card {
+            visibility: hidden;
+            height:0;
+            overflow: hidden;/* Hidden by default */
+        }
+        .certificate-section-card.unlocked-visible {
+            visibility:hidden;
+            height:auto;
+            overflow: hidden;
+        }
+
+        @media print {
+    /* 1. Force background colors and gradients to print */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* 2. Hide UI elements completely */
+    .top-nav, .report-container, .cert-control-panel, .cert-section-header {
+        display: none !important;
+    }
+
+    /* 3. Setup the canvas page size and reset margins */
+    @page {
+        size: A4 landscape; /* Changes print layout to landscape for certificates */
+        margin: 0;         /* Removes browser header/footer text (like dates/URLs) */
+    }
+
+    body {
+        background-color: #ffffff !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* 4. Force the certificate section card to take up space */
+    .certificate-section-card {
+        visibility: visible !important;
+        height: auto !important;
+        overflow: visible !important;
+        display: block !important;
+    }
+
+    /* 5. Target the actual certificate canvas container */
+    #certificate-canvas {
+        position: absolute !important;
+        left: 0;
+        top: 0;
+        width: 100vw !important;  /* Forces it to fill the width of the print page */
+        height: 100vh !important; /* Forces it to fill the height of the print page */
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: none !important; /* Shadows look terrible on printed paper */
+        page-break-inside: avoid;
+    }
+}
+        
+            .certificate-card{
+    background: linear-gradient(135deg,#07111f,#0b1e36);
+    border:2px dashed #ff9d00;
+    border-radius:25px;
+    padding:30px;
+    margin-bottom:35px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:40px;
+}
+
+.cert-info{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.cert-icon{
+    font-size:55px;
+    color:#ff9d00;
+}
+
+.cert-text h2{
+    color:white;
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.cert-text p{
+    color:#cfd8dc;
+    font-size:1rem;
+}
+
+.dashboard-download-action-trigger{
+    color:#4ea5ff;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:600;
+}
+
+.dashboard-download-action-trigger:hover{
+    color:#79beff;
+}
+        
+        
+        .certificate-card::after{
+    content:"";
+    width:160px;
+    height:110px;
+    background:white;
+    border:6px solid #e8d9a8;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,.4);
+    display:block;
+    background-image:
+    linear-gradient(#d4af37,#d4af37),
+    linear-gradient(#cccccc,#cccccc),
+    linear-gradient(#cccccc,#cccccc),
+    linear-gradient(#cccccc,#cccccc);
+
+    background-size:
+    40px 40px,
+    100px 4px,
+    80px 4px,
+    60px 4px;
+
+    background-repeat:no-repeat;
+
+    background-position:
+    center 18px,
+    center 68px,
+    center 82px,
+    center 96px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <img src="{{ url_for('static', filename='logo.png') }}" class="nav-logo">
+    <ul>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/analyze">Analyze Code</a></li>
+        <li><a href="/learn">Learn Algorithms</a></li>
+        <li><a href="/reports">Reports</a></li>
+    </ul>
+</nav>
+
+<div class="certificate-section-card" id="main-certificate-panel">
+    <div class="cert-section-header">
+        <h2>Professional Achievements & Credentials</h2>
+        <p>Earned digital credentials representing verified conceptual competencies.</p>
+    </div>
+  
+    <div class="certificate-canvas" id="certificate-canvas">
+        <div class="cert-frame-outer">
+            <div class="cert-frame-inner"></div>
+        </div>
+      
+        <div class="cert-body">
+            <div class="cert-emblem">🏆</div>
+            <h1 class="cert-main-title">Certificate of Competency</h1>
+            <p class="cert-subtitle">This micro-credential is formally presented to acknowledge that</p>
+          
+            <div class="cert-recipient-name">
+                {{ session.get('username', 'Verified CodeScope Scholar') }}
+            </div>
+          
+            <p class="cert-narration">
+                has successfully demonstrated comprehensive core proficiency and mastery in the areas of
+                <br>
+                <strong>Advanced Data Structures & Algorithmic Complexity Evaluation</strong>
+            </p>
+          
+            <div class="cert-decorative-line"></div>
+          
+            <div class="cert-footer">
+                <div class="footer-sign-block">
+                    <span class="sign-value signature-font">CodeScope Engine</span>
+                    <div class="sign-line"></div>
+                    <span class="sign-label">Verification Authority</span>
+                </div>
+              
+                <div class="footer-sign-block">
+                    <span class="sign-value" id="cert-date-stamp">-- -- ----</span>
+                    <div class="sign-line"></div>
+                    <span class="sign-label">Date of Issuance</span>
+                </div>
+              
+                <div class="footer-sign-block">
+                    <span class="sign-value hash-code">#CS-{{ session.get('username', 'USER')[:3]|upper }}-2026</span>
+                    <div class="sign-line"></div>
+                    <span class="sign-label">Credential ID Lock</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cert-control-panel">
+        <p id="cert-lock-notice" class="lock-notice-text"></p>
+        <button id="primary-cert-download-btn" class="action-btn-gold" style="cursor: pointer;">
+            <i class="fa-solid fa-file-pdf"></i> Download Official Document Asset (PDF)
+        </button>
+    </div>
+</div>
+
+<div class="report-container">
+    <h1>Performance Analytics</h1>
+
+    <div class="certificate-card">
+        <div class="cert-info">
+            <div class="cert-icon">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <div class="cert-text">
+                <h2>Course Completion Certificate</h2>
+                
+            </div>
+        </div>
+        <a href="#" class="dashboard-download-action-trigger" style="color: #5b92e5; text-decoration: underline; cursor: pointer;">
+            <i class="fa-solid fa-download"></i> Download PDF
+        </a>
+    </div>
+
+    <div class="summary-grid">
+        <div class="metrics-card">
+            <span class="title">Quizzes Completed</span>
+            <span class="value highlight">{{total}}</span>
+        </div>
+        <div class="metrics-card">
+            <span class="title">Average Score</span>
+            <span class="value highlight">{{avg}}</span>
+        </div>
+        <div class="metrics-card">
+            <span class="title">Time Spent Avg</span>
+            <span class="value">{{time_spent}}</span>
+        </div>
+    </div>
+
+    <div class="section-title">Analysis Attempt History</div>
+    <div class="report-table-wrapper">
+        <table class="report-table">
+            <thead>
+                <tr>
+                    <th>Analysis Task Name</th>
+                    <th>Date Analyzed</th>
+                    <th>Time Complexity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="history-rows">
+                {% if records %}
+                    {% for row in records %}
+                    <tr>
+                        <td>Code Analysis: <strong>{{ row[0] }}</strong></td>
+                        <td>{{ row[1] }}</td>
+                        <td><span class="badge" style="background-color: #34495e; color: #fff; padding: 4px 8px; border-radius: 4px;">{{ row[2] }}</span></td>
+                        <td><span class="badge excellent">Success</span></td>
+                        <td><a href="/learn" class="action-link">Review Topics</a></td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: #888; padding: 25px;">
+                            No code analysis attempts logged yet. Go to the workspace and analyze a file!
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    console.log("🚀 Unified CodeScope Script Engine Active!");
+
+    // 1. Read your backend data setup variables safely
+    const scoreValue = parseInt("{{ quiz_score|default(0) }}", 10);
+    const isUnlocked = "{{ cert_unlocked }}".toLowerCase() === "true" || scoreValue >= 20;
+
+    // 2. Fetch DOM component pointers
+    const fullCertPanel = document.getElementById("main-certificate-panel");
+    const dateStampField = document.getElementById("cert-date-stamp");
+   
+    // Select download elements explicitly using their unique identifiers
+    const primaryBtn = document.getElementById("primary-cert-download-btn");
+    const secondaryLink = document.querySelector(".dashboard-download-action-trigger");
+
+    // 3. Apply Visibility Logic
+    if (fullCertPanel) {
+    // 💡 SWAP LINE 4 TO THIS: Requires an actual passing score to show up
+    if (isUnlocked && scoreValue >= 20) {
+        fullCertPanel.classList.add("unlocked-visible");
+        console.log("Certificate: Unlocked. Rendering elements.");
+
+        if (dateStampField) {
+            dateStampField.innerText = new Date().toLocaleDateString('en-US', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+        }
+    } else {
+        // Safe fallback: keeps it hidden if it's "Processing..." or the score is 0
+        fullCertPanel.classList.remove("unlocked-visible");
+        console.log("Certificate: Locked or Processing. Container securely hidden.");
+    }
+}
+
+ 
+
+    // 4. Function to execute standard print dialog routing
+    function launchPrintSaveDialog(event) {
+    event.preventDefault();
+
+    const certificateHTML =
+        document.getElementById("certificate-canvas").outerHTML;
+
+    const printWindow = window.open("", "_blank");
+
+    printWindow.document.write(`
+    <html>
+    <head>
+        <title>Certificate</title>
+
+        <link rel="stylesheet"
+              href="{{ url_for('static', filename='style.css') }}">
+
+        <style>
+            body{
+                margin:0;
+                padding:20px;
+                background:white;
+            }
+        </style>
+    </head>
+
+    <body>
+        ${certificateHTML}
+    </body>
+    </html>
+    `);
+
+    printWindow.document.close();
+
+    // Wait until the new page finishes loading
+    printWindow.onload = function() {
+        setTimeout(function() {
+            printWindow.focus();
+            printWindow.print();
+        }, 5000);      // Wait 2 seconds
+    };
+}
+
+    // 5. Connect event listeners to the print operation
+    if (isUnlocked) {
+        if (primaryBtn) primaryBtn.addEventListener("click", launchPrintSaveDialog);
+        if (secondaryLink) secondaryLink.addEventListener("click", launchPrintSaveDialog);
+
+    } else {
+        // Fallback safety settings if account credentials are locked out
+        if (primaryBtn) primaryBtn.disabled = true;
+        if (secondaryLink) {
+            secondaryLink.style.color = "#888888";
+            secondaryLink.style.cursor = "not-allowed";
+            secondaryLink.addEventListener("click", function(e) {
+                e.preventDefault();
+                alert("This asset is locked. Achieve a quiz metric score of 20 or higher to unlock.");
+            });
+        }
+    }
+});
+</script>
+
+</body>
+</html>
+
+ 

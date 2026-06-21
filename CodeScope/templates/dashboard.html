@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    
+</div>
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <img src="{{ url_for('static',filename='logo.png')}}" alt="CodeScope Logo" class="title-logo">
+<nav>
+    <ul>
+      <li class="active"><i class="fas fa-home"></i><a href="/dashboard">Dashboard</a></li>
+      <li><i class="fas fa-folder"></i><a href="/analyze">Analyze Code</a></li>
+      <li><i class="fas fa-book"></i><a href="/learn">Learn Algorithms</a> </li>
+      <li><i class="fas fa-chart-bar"></i><a href="/reports">Reports</a> </li>
+</ul>
+</nav>
+  </aside>
+
+
+  <main class="main-content">
+      <h1>Welcome, Priya 👋</h1>
+      <p>Select a module from the sidebar.</p>
+
+      <div class="cards">
+          <div class="card">
+             <h3>Lessons</h3>
+             <p>Learn sorting and searching algorithms.</p>
+          </div>
+
+          <div class="card">
+             <h3>Graph Visualizer</h3>
+             <p>View complexity graphs.</p>
+          </div>
+
+          <div class="card">
+             <h3>Quiz</h3>
+             <p>Test your algorithm knowledge.</p>
+          </div>
+      </div>
+
+  </main>
+
+</div>
+</body>
+</html>

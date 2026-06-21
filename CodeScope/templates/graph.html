@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Visualizer</title>
+
+    <!-- Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+     <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            background:#0f172a;
+    
+
+            color: white;
+            font-family: sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        
+        .profile-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* INPUT PANEL */
+        .container {
+            margin: 100px auto 20px auto;
+            width: 100%;
+            max-width: 500px;
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        h2 { margin-top: 0; color: #f97316; }
+
+        input, select {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+            width: calc(100% - 26px);
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #f97316;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #f97316;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #ea580c;
+        }
+
+        /* GRAPH LAYOUT */
+        #graphContainer {
+            display: none; /* Controlled via JS */
+            width: 90%;
+            max-width: 1200px;
+            height: 100vh;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* LEFT GRAPH */
+        #graphSection {
+            flex: 3;
+            min-width: 300px;
+            background: #020617;
+            padding: 20px;
+            border-radius: 15px;
+            height: 450px;
+            position: relative;
+            margin-top: 80px;
+        }
+
+        /* RIGHT OPTIONS */
+        #graphOptions {
+            flex: 1;
+            min-width: 250px;
+            background: #111827;
+            padding: 20px;
+            border-radius: 15px;
+            height: fit-content;
+            margin-top: 100px;
+        }
+
+        /* ICON GRID */
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .icon-card {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1f2937;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .icon-card i {
+            font-size: 24px;
+            color: #d1d5db;
+        }
+
+        .icon-card:hover, .icon-card.active {
+            background: #f97316;
+        }
+
+        .icon-card:hover i, .icon-card.active i {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+    <img src="{{ url_for('static',filename='logo.png')}}" alt="CodeScope Logo" class="nav-logo">
+   
+   <ul>
+      <li><a href="/dashboard">Dashboard</a></li>
+      <li><a href="/analyze">Analyze Code</a></li>
+      <li><a href="/learn">Learn Algorithms</a></li>
+      <li><a href="/reports">Reports</a></li>
+   </ul>
+
+
+   
+</div>
+</nav>
+
+
+<div class="container">
+    <h2>Graph Visualizer</h2>
+    
+    <label for="mode" style="display:none">Visualization Mode</label>
+    <select id="mode" onchange="toggleInputs()">
+        <option value="growth">Complexity Growth (Single)</option>
+        <option value="compare">Algorithm Comparison (Dual)</option>
+        <option value="performance">Performance Simulation (N items)</option>
+    </select>
+
+    <input type="text" id="algo1" placeholder="Algorithm 1 (e.g., Bubble Sort, Merge Sort, Binary Search)">
+    <input type="text" id="algo2" placeholder="Algorithm 2 (e.g., Linear Search, Quick Sort)">
+
+    <button onclick="showGraph()">Visualize Graph</button>
+</div>
+
+<!-- GRAPH DISPLAY AREA -->
+<div id="graphContainer">
+    <div id="graphSection">
+        <canvas id="chart"></canvas>
+    </div>
+
+    <div id="graphOptions">
+        <h3>Graph Configurations</h3>
+        <div class="icon-grid">
+            <div class="icon-card active" id="btn-line" onclick="changeType('line')"><i class="fas fa-chart-line"></i></div>
+            <div class="icon-card" id="btn-bar" onclick="changeType('bar')"><i class="fas fa-chart-bar"></i></div>
+            <div class="icon-card" id="btn-pie" onclick="changeType('pie')"><i class="fas fa-chart-pie"></i></div>
+            <div class="icon-card" id="btn-doughnut" onclick="changeType('doughnut')"><i class="fas fa-circle-notch"></i></div>
+            <div class="icon-card" id="btn-radar" onclick="changeType('radar')"><i class="fas fa-bullseye"></i></div>
+            <div class="icon-card" id="btn-polarArea" onclick="changeType('polarArea')"><i class="fas fa-chart-area"></i></div>
+        </div>
+    </div>
+</div>
+
+<script>
+let chart;
+let currentData1 = [];
+let currentData2 = [];
+let displayName1 = "";
+let displayName2 = "";
+let currentMode = "";
+let currentChartType = "line";
+function getComplexityData(userInput, dataPoints) {
+    let cleanInput = userInput.toLowerCase().trim();
+    
+    if (!cleanInput) return { name: "Unknown", data: dataPoints.map(() => 0) };
+
+    if (cleanInput.includes("bubble") || cleanInput.includes("selection") || cleanInput.includes("insertion")) {
+        return { name: "O(N²) Quadratic", data: dataPoints.map(n => n * n) };
+    }
+    if (cleanInput.includes("merge") || cleanInput.includes("quick") || cleanInput.includes("heap")) {
+        return { name: "O(N log N) Log-Linear", data: dataPoints.map(n => n * Math.log2(n)) };
+    }
+    if (cleanInput.includes("binary") || cleanInput.includes("log")) {
+        return { name: "O(log N) Logarithmic", data: dataPoints.map(n => Math.log2(n)) };
+    }
+    if (cleanInput.includes("linear") || cleanInput.includes("sequential") || cleanInput.includes("scan")) {
+        return { name: "O(N) Linear", data: dataPoints.map(n => n) };
+    }
+
+    
+    return { name: userInput + " (O(N) Guess)", data: dataPoints.map(n => n) };
+}
+
+
+function toggleInputs() {
+    let mode = document.getElementById("mode").value;
+    let algo2Input = document.getElementById("algo2");
+    
+    if (mode === "growth" || mode === "performance") {
+        algo2Input.style.display = "none";
+    } else {
+        algo2Input.style.display = "block";
+    }
+}
+
+// Initial Call to set field visibility states
+toggleInputs();
+
+function showGraph() {
+    let mode = document.getElementById("mode").value;
+    currentMode = mode;
+
+    let input1 = document.getElementById("algo1").value;
+    let input2 = document.getElementById("algo2").value;
+
+    // Determine data scale values depending on active mode
+    let xLabels = [];
+    if (mode === "performance") {
+        // High stress execution mock labels (Data sizes up to 1000)
+        xLabels = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+    } else {
+        // Base growth values 1 to 10
+        xLabels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    }
+
+    // Fetch and format dataset calculations
+    let dataset1 = getComplexityData(input1, xLabels);
+    let dataset2 = getComplexityData(input2, xLabels);
+
+    displayName1 = dataset1.name;
+    displayName2 = dataset2.name;
+    currentData1 = dataset1.data;
+    currentData2 = dataset2.data;
+
+    // Enforce smart default styles for visual configurations
+    if (mode === "performance") {
+        currentChartType = "bar";
+    } else {
+        currentChartType = "line";
+    }
+
+    document.getElementById("graphContainer").style.display = "flex";
+    renderChart(currentChartType, xLabels);
+}
+
+function renderChart(type, customLabels) {
+    let ctx = document.getElementById("chart").getContext("2d");
+    if (chart) chart.destroy();
+
+    
+    let labels = customLabels || (currentMode === "performance" ? 
+                 [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000] : 
+                 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+
+    let datasets = [];
+
+    if (currentMode === "growth") {
+        datasets = [{
+            label: displayName1,
+            data: currentData1,
+            borderColor: "#f97316",
+            backgroundColor: "rgba(249, 115, 22, 0.2)",
+            fill: (type === 'line'),
+            borderWidth: 3
+        }];
+    } 
+    else if (currentMode === "compare") {
+        datasets = [
+            {
+                label: displayName1,
+                data: currentData1,
+                borderColor: "#f97316",
+                backgroundColor: "rgba(249, 115, 22, 0.4)",
+                borderWidth: 3
+            },
+            {
+                label: displayName2,
+                data: currentData2,
+                borderColor: "#38bdf8",
+                backgroundColor: "rgba(56, 189, 248, 0.4)",
+                borderWidth: 3
+            }
+        ];
+    } 
+    else if (currentMode === "performance") {
+        // Multiplies basic processing constraints to mimic dynamic execution cycles
+        let performanceMetrics = currentData1.map(val => val * 1.5); 
+        datasets = [{
+            label: `Simulated Op-Cycles (${displayName1})`,
+            data: performanceMetrics,
+            backgroundColor: "#f97316",
+            borderColor: "#ea580c",
+            borderWidth: 1
+        }];
+    }
+
+    // Strip linear structural grids if executing radial views
+    let multiDimensionalGrid = ['line', 'bar', 'radar'].includes(type);
+
+    chart = new Chart(ctx, {
+        type: type,
+        data: {
+            labels: labels,
+            datasets: datasets
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { 
+                    position: 'top',
+                    labels: { color: "white", font: { size: 13 } } 
+                }
+            },
+            scales: multiDimensionalGrid ? {
+                x: { grid: { color: "#334155" }, ticks: { color: "white" } },
+                y: { grid: { color: "#334155" }, ticks: { color: "white" } }
+            } : null
+        }
+    });
+
+    // Handle Active Button Highlights in UI side panel
+    document.querySelectorAll('.icon-card').forEach(el => el.classList.remove('active'));
+    let activeBtn = document.getElementById("btn-" + type);
+    if(activeBtn) activeBtn.classList.add('active');
+}
+
+function changeType(type) {
+    if (!currentMode) return; // Prevent crashes if clicked before user submits a graph parameters configuration
+    currentChartType = type;
+    renderChart(type);
+}
+</script>
+
+</body>
+</html>
